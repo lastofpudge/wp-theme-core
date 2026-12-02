@@ -1,8 +1,11 @@
 {
   "name": "wp-theme/core",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "Core of wp-theme",
   "license": "GPL-3.0-or-later",
+  "require": {
+    "php": ">=7.4"
+  },
   "autoload": {
     "psr-4": {
       "Core\\": "Core/"

@@ -15,14 +15,16 @@ class PostType
      * @param bool $hasArchive
      * @param string $menuIcon
      * @param array $supports
+     * @param array $args Additional WordPress registration arguments.
      */
-    public static function register(string $url, string $name, string $singular, bool $public, bool $showUi, bool $hasArchive, string $menuIcon, array $supports): void
+    public static function register(string $url, string $name, string $singular, bool $public, bool $showUi, bool $hasArchive, string $menuIcon, array $supports, array $args = []): void
     {
-        register_post_type($url, [
-            'labels' => [
-                'name' => __($name),
-                'singular_name' => __($singular),
-            ],
+        $args['labels'] = ($args['labels'] ?? []) + [
+            'name' => __($name),
+            'singular_name' => __($singular),
+        ];
+
+        register_post_type($url, $args + [
             'public' => $public,
             'show_ui' => $showUi,
             'has_archive' => $hasArchive,
@@ -37,34 +39,27 @@ class PostType
      * @param string $postType
      * @param string $taxUrl
      * @param string $taxName
+     * @param array $args Additional WordPress registration arguments.
      */
-    public static function loadTax(string $postType, string $taxUrl, string $taxName): void
+    public static function loadTax(string $postType, string $taxUrl, string $taxName, array $args = []): void
     {
-        register_taxonomy(
-            $taxUrl,
-            [$postType],
-            [
-                'labels' => [
-                    'name' => __($taxName),
-                    'singular_name' => __('Category'),
-                    'search_items' => __('Search'),
-                    'all_items' => __('All categories'),
-                    'parent_item' => __('Parent category'),
-                    'edit_item' => __('Edit'),
-                    'update_item' => __('Update'),
-                    'add_new_item' => __('Add'),
-                    'new_item_name' => __('New'),
-                    'menu_name' => __('Categories'),
-                ],
-                'hierarchical' => true,
-                'public' => true,
-                'show_ui' => true,
-                'show_in_menu' => true,
-                'show_in_nav_menus' => true,
-                'publicly_queryable' => true,
-                'show_admin_column' => true,
-                'query_var' => true,
-            ]
-        );
+        $args['labels'] = ($args['labels'] ?? []) + [
+            'name' => __($taxName),
+            'singular_name' => __('Category'),
+            'search_items' => __('Search'),
+            'all_items' => __('All categories'),
+            'parent_item' => __('Parent category'),
+            'edit_item' => __('Edit'),
+            'update_item' => __('Update'),
+            'add_new_item' => __('Add'),
+            'new_item_name' => __('New'),
+            'menu_name' => __('Categories'),
+        ];
+
+        register_taxonomy($taxUrl, [$postType], $args + [
+            'hierarchical' => true,
+            'public' => true,
+            'show_admin_column' => true,
+        ]);
     }
 }
